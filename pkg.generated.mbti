@@ -28,11 +28,12 @@ pub fn Archive::remove(Self, String) -> Self
 pub fn Archive::to_array(Self) -> Array[Member]
 pub fn Archive::to_bytes(Self) -> Bytes raise ZipError
 
+#derive(Eq)
 pub enum Compression {
   Stored
   Deflate
   Other(Int32)
-} derive(Eq)
+}
 pub impl Show for Compression
 
 pub struct File {
