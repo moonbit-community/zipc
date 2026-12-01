@@ -108,7 +108,12 @@ test "decode rejects a truncated valid DEFLATE stream" {
 }
 
 ///|
-test "decode completes after exactly filling its scratch buffer" {
+test "decode completes at the exact output limit" {
   let input = Bytes::make(32768, b'A')
   assert_eq(flate_decode(flate_encode(input), input.length()), input)
+}
+
+///|
+test "CRC-32 matches the IEEE check value" {
+  assert_eq(crc32_of(b"123456789").reinterpret_as_uint(), 0xcbf43926U)
 }

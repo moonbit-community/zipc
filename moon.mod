@@ -10,8 +10,4 @@ license = "Apache-2.0"
 
 keywords = [ "zip", "archive", "compression", "deflate" ]
 
-description = "Typed, in-memory ZIP archive library for MoonBit (deflate via moonbit-community/flate)"
-
-import {
-  "moonbit-community/flate@0.4.0",
-}
+description = "Typed, in-memory ZIP archive library for MoonBit"
