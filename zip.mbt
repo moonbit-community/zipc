@@ -65,11 +65,12 @@ let gp_flags_utf8 : Int32 = 0x800
 // Compression
 
 ///|
+#derive(Eq)
 pub enum Compression {
   Stored
   Deflate
   Other(Int32)
-} derive(Eq)
+}
 
 ///|
 #deprecated
@@ -405,7 +406,7 @@ pub fn Archive::to_bytes(self : Archive) -> Bytes raise ZipError {
   let cd_offset = body.length()
   let cd_size = central.length()
   // local headers + data, then central directory, then EOCD
-  body.write_bytes(central.to_bytes()[:])
+  body.write_bytesview(central.to_bytes()[:])
   write_eocd(body, members.length(), cd_size, cd_offset)
   body.to_bytes()
 }
@@ -436,8 +437,8 @@ fn write_local_header(buf : @buffer.Buffer, m : Member) -> Unit {
   put_u32_le(buf, usize)
   put_u16_le(buf, name.length())
   put_u16_le(buf, 0) // extra field length
-  buf.write_bytes(name[:])
-  buf.write_bytes(data[:])
+  buf.write_bytesview(name[:])
+  buf.write_bytesview(data[:])
 }
 
 ///|
@@ -479,7 +480,7 @@ fn write_central_entry(
   put_u16_le(buf, 0) // internal attributes
   put_u32_le(buf, external_attrs)
   put_u32_le(buf, local_offset)
-  buf.write_bytes(name[:])
+  buf.write_bytesview(name[:])
 }
 
 ///|
