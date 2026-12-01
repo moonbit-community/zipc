@@ -1,6 +1,9 @@
 import {
-  "moonbit-community/flate",
-  "moonbit-community/flate/checksum",
   "moonbitlang/core/buffer",
+  "moonbitlang/core/compress/flate",
   "moonbitlang/core/encoding/utf8",
 }
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/compress/flate" ],
+)

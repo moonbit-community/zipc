@@ -126,11 +126,23 @@ pub struct File {
 }
 
 ///|
-/// CRC-32 of `data`, as a 32-bit value held in an `Int`. Computed with
-/// `moonbit-community/flate/checksum` (standard IEEE CRC-32, polynomial
-/// 0xedb88320).
+let crc32_table : FixedArray[UInt32] = FixedArray::makei(256, index => {
+  let mut crc = index.reinterpret_as_uint()
+  for _ in 0..<8 {
+    crc = if (crc & 1U) == 0U { crc >> 1 } else { (crc >> 1) ^ 0xedb88320U }
+  }
+  crc
+})
+
+///|
+/// IEEE CRC-32 of `data`, stored as a signed 32-bit field in ZIP records.
 fn crc32_of(data : Bytes) -> Int32 {
-  @checksum.crc32(data).reinterpret_as_int()
+  let mut crc = 0xffffffffU
+  for byte in data {
+    let index = ((crc ^ byte.to_uint()) & 0xffU).reinterpret_as_int()
+    crc = (crc >> 8) ^ crc32_table[index]
+  }
+  (crc ^ 0xffffffffU).reinterpret_as_int()
 }
 
 ///|
